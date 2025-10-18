@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thư viện đen - Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
+      integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
+      integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/regular.min.css"
+      integrity="sha512-3YMBYASBKTrccbNMWlnn0ZoEOfRjVs9qo/dlNRea196pg78HaO0H/xPPO2n6MIqV6CgTYcWJ1ZB2EgWjeNP6XA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      :root {
+        --primary: #621719;
+        --primary-light: #8f2e31;
+        --primary-dark: #4b1113;
+        --secondary: #1b1110;
+
+        --bg: #3b3a42;
+        --bg-dark: #4a4a52;
+        --bg-card: linear-gradient(90deg, #4a4a5a 0%, #3a3a4a 100%);
+        --bg-main: #1b1110;
+        --bg-sidebar: #151518;
+        --bg-popover: #1f2225;
+
+        --line: rgba(255, 255, 255, 0.12);
+
+        --text-main: #b0b0b0;
+        --text-on-primary: #e7e3e3;
+        --text-active: #ffffff;
+        --text-inactive: #9e9e9e;
+        --text-highlight: #ffffff;
+
+        --scrollbar-thumb: rgba(255, 255, 255, 0.3);
+        --scrollbar-thumb-hover: rgba(255, 255, 255, 0.5);
+
+        --glow: #ef6565;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-main);
+      }
+
+      .title-glow {
+        text-shadow: 0 0 8px var(--glow), 0 0 16px var(--primary-light);
+      }
+
+      .custom-button {
+        background-color: var(--primary);
+        color: var(--text-on-primary);
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      }
+      .custom-button:hover:not(:disabled) {
+        background-color: var(--primary-light);
+        box-shadow: 0 0 15px var(--glow);
+      }
+      .custom-button:disabled {
+        background-color: var(--primary-dark);
+        cursor: not-allowed;
+        opacity: 0.7;
+      }
+
+      .custom-button-secondary {
+        background-color: var(--bg);
+        color: var(--text-inactive);
+        border: 1px solid var(--primary-dark);
+      }
+      .custom-button-secondary:hover {
+        background-color: var(--bg-dark);
+        color: var(--text-active);
+        border-color: var(--primary);
+      }
+
+      .custom-input,
+      .custom-textarea,
+      .custom-select {
+        background-color: var(--secondary);
+        border: 1px solid var(--line);
+        color: var(--text-main);
+        transition: border-color 0.3s, box-shadow 0.3s;
+      }
+
+      .custom-input:focus,
+      .custom-textarea:focus,
+      .custom-select:focus {
+        outline: none;
+        border-color: var(--primary-light);
+        box-shadow: 0 0 8px var(--primary);
+      }
+      .custom-input:disabled {
+        opacity: 0.5;
+      }
+
+      .story-container {
+        background: var(--bg-card);
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      }
+
+      .story-log p {
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 1rem;
+      }
+      .story-log p:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+      }
+      .story-log .user-action {
+        color: var(--text-active);
+        font-style: italic;
+        border-left: 2px solid var(--primary);
+        padding-left: 1rem;
+      }
+      .story-log .loading-indicator {
+        color: var(--text-inactive);
+        font-style: italic;
+        text-align: center;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--secondary);
+      }
+      ::-webkit-scrollbar-thumb {
+        background-color: var(--scrollbar-thumb);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background-color: var(--scrollbar-thumb-hover);
+      }
+
+      /* Custom Range Slider */
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 8px;
+        background: var(--secondary);
+        outline: none;
+        opacity: 0.7;
+        transition: opacity 0.2s;
+        border-radius: 4px;
+        border: 1px solid var(--line);
+      }
+      input[type="range"]:hover {
+        opacity: 1;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        background: var(--primary);
+        cursor: pointer;
+        border-radius: 50%;
+        border: 2px solid var(--primary-dark);
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        background: var(--primary);
+        cursor: pointer;
+        border-radius: 50%;
+        border: 2px solid var(--primary-dark);
+      }
+    </style>
+  </head>
+  <body class="p-4 md:p-8">
+    <div id="app-container" class="max-w-4xl mx-auto">
+      <!-- Setup Screen -->
+      <div id="setup-screen">
+        <header class="text-center mb-8">
+          <h1 class="text-5xl md:text-6xl font-bold text-white title-glow">
+            Thư viện đen
+          </h1>
+          <p class="mt-2 text-lg text-text-inactive">
+            Kiến tạo thế giới & bắt đầu cuộc phiêu lưu của bạn.
+          </p>
+        </header>
+
+        <div class="space-y-6">
+          <div>
+            <label
+              for="world-select"
+              class="block mb-2 font-bold text-text-active"
+              >Chọn một thế giới có sẵn:</label
+            >
+            <select
+              id="world-select"
+              class="custom-select w-full p-3 rounded-md"
+            ></select>
+          </div>
+
+          <p class="text-center text-text-inactive">
+            ...hoặc tùy chỉnh các thiết lập dưới đây theo ý muốn.
+          </p>
+
+          <div>
+            <label
+              for="background-setting"
+              class="block mb-2 font-bold text-text-active"
+              >Bối cảnh Thế giới:</label
+            >
+            <textarea
+              id="background-setting"
+              rows="5"
+              class="custom-textarea w-full p-3 rounded-md"
+            ></textarea>
+          </div>
+
+          <div>
+            <label
+              for="author-setting"
+              class="block mb-2 font-bold text-text-active"
+              >Thiết lập của Tác giả:</label
+            >
+            <textarea
+              id="author-setting"
+              rows="5"
+              class="custom-textarea w-full p-3 rounded-md"
+            ></textarea>
+          </div>
+
+          <div>
+            <label
+              for="prompt-setting"
+              class="block mb-2 font-bold text-text-active"
+              >Prompt cho AI:</label
+            >
+            <textarea
+              id="prompt-setting"
+              rows="5"
+              class="custom-textarea w-full p-3 rounded-md"
+            ></textarea>
+          </div>
+
+          <div>
+            <label
+              for="response-length-setup"
+              class="block mb-2 font-bold text-text-active"
+              >Độ dài phản hồi ban đầu:
+              <span id="response-length-value-setup">100</span> từ</label
+            >
+            <input
+              type="range"
+              id="response-length-setup"
+              min="10"
+              max="250"
+              value="100"
+              class="w-full"
+            />
+          </div>
+
+          <button
+            id="start-game-btn"
+            class="custom-button w-full py-4 text-xl font-bold rounded-lg"
+          >
+            BẮT ĐẦU CHƠI
+          </button>
+
+          <p class="text-center text-sm text-text-inactive pt-2">
+            Sau khi trải nghiệm, đừng quên
+            <a
+              href="https://forms.gle/k4R6xXX7MC78CHwcA"
+              target="_blank"
+              class="font-semibold text-primary-light hover:underline"
+              >gửi phản hồi</a
+            >
+            để giúp chúng tôi cải thiện trò chơi nhé!
+          </p>
+        </div>
+      </div>
+
+      <!-- Game Screen -->
+      <div id="game-screen" class="hidden">
+        <header class="flex justify-between items-center mb-6">
+          <h2
+            id="world-title"
+            class="text-3xl font-bold text-white title-glow"
+          ></h2>
+          <a
+            href="https://forms.gle/k4R6xXX7MC78CHwcA"
+            target="_blank"
+            class="custom-button-link-secondary px-4 py-2 rounded-md font-semibold no-underline"
+            >Gửi phản hồi</a
+          >
+          <button
+            id="reset-game-btn"
+            class="custom-button-secondary px-4 py-2 rounded-md font-semibold"
+          >
+            Chơi lại từ đầu
+          </button>
+        </header>
+
+        <div class="story-container p-6 rounded-lg mb-6">
+          <div
+            id="story-log"
+            class="h-96 overflow-y-auto pr-4 text-lg leading-relaxed"
+          >
+            <!-- Story content will be injected here -->
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label
+            for="response-length-game"
+            class="block mb-2 font-bold text-text-active text-sm"
+            >Độ dài phản hồi:
+            <span id="response-length-value-game">100</span> từ</label
+          >
+          <input
+            type="range"
+            id="response-length-game"
+            min="10"
+            max="250"
+            value="100"
+            class="w-full"
+          />
+        </div>
+
+        <div class="flex space-x-4">
+          <input
+            type="text"
+            id="action-input"
+            placeholder="Nhập hành động của bạn..."
+            class="custom-input flex-grow p-3 rounded-md"
+          />
+          <button
+            id="send-action-btn"
+            class="custom-button px-8 py-3 font-bold rounded-md"
+          >
+            Gửi
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div
+      id="confirm-modal"
+      class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50"
+    >
+      <div
+        class="bg-bg-dark p-8 rounded-lg shadow-xl text-center max-w-sm mx-4"
+      >
+        <p id="modal-text" class="text-lg mb-6">
+          Bạn có chắc muốn bắt đầu lại từ đầu? Mọi tiến trình sẽ bị mất.
+        </p>
+        <div class="flex justify-center space-x-4">
+          <button
+            id="modal-cancel-btn"
+            class="custom-button-secondary px-6 py-2 rounded-md font-semibold"
+          >
+            Hủy
+          </button>
+          <button
+            id="modal-confirm-btn"
+            class="custom-button px-6 py-2 rounded-md font-semibold"
+          >
+            Xác nhận
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // --- DOM ELEMENTS ---
+        const setupScreen = document.getElementById("setup-screen");
+        const gameScreen = document.getElementById("game-screen");
+        const worldSelect = document.getElementById("world-select");
+        const backgroundSetting = document.getElementById("background-setting");
+        const authorSetting = document.getElementById("author-setting");
+        const promptSetting = document.getElementById("prompt-setting");
+        const startGameBtn = document.getElementById("start-game-btn");
+        const worldTitle = document.getElementById("world-title");
+        const storyLog = document.getElementById("story-log");
+        const actionInput = document.getElementById("action-input");
+        const sendActionBtn = document.getElementById("send-action-btn");
+        const resetGameBtn = document.getElementById("reset-game-btn");
+        const confirmModal = document.getElementById("confirm-modal");
+        const modalConfirmBtn = document.getElementById("modal-confirm-btn");
+        const modalCancelBtn = document.getElementById("modal-cancel-btn");
+        const responseLengthSliderSetup = document.getElementById(
+          "response-length-setup"
+        );
+        const responseLengthValueSetup = document.getElementById(
+          "response-length-value-setup"
+        );
+        const responseLengthSliderGame = document.getElementById(
+          "response-length-game"
+        );
+        const responseLengthValueGame = document.getElementById(
+          "response-length-value-game"
+        );
+
+        // --- DATA ---
+        const worlds = [
+          {
+            name: "Aethelgard - Vùng đất Sương mù",
+            genres: "Fantasy, Dark, Medieval",
+            backgroundSetting: `- Aethelgard là một vương quốc u ám, luôn bị bao phủ bởi một lớp sương mù kỳ lạ.\n- Các thành phố được xây dựng bằng đá xám, và những khu rừng cổ thụ đầy rẫy những sinh vật nguy hiểm.\n- Một lời nguyền cổ xưa đã khiến mặt trời không thể chiếu rọi tới vùng đất này, tạo ra một màn đêm vĩnh cửu.\n- Ma thuật tồn tại, nhưng nó hoang dã, khó kiểm soát và thường mang lại hậu quả khôn lường cho người sử dụng.`,
+            authorSetting: `- Người chơi là một lữ khách vô danh, mất trí nhớ và tỉnh dậy ở ven một khu rừng.\n- Mục tiêu ban đầu là tìm đường đến thành phố gần nhất và khám phá lại danh tính của mình.\n- Thế giới này khắc nghiệt, người dân đa nghi và không thân thiện.\n- Các yếu tố kinh dị và sinh tồn được nhấn mạnh. Người chơi phải cẩn thận trong từng quyết định.`,
+            promptSetting: `- Luôn mô tả không khí lạnh lẽo, ẩm ướt và u ám của Aethelgard.\n- Sử dụng ngôn ngữ văn học, giàu hình ảnh để miêu tả cảnh vật và sự kiện.\n- AI sẽ đóng vai trò là Người kể chuyện (Dungeon Master), mô tả thế giới, hành động của NPC.\n- Phản hồi của AI phải logic, dựa trên bối cảnh và hành động của người chơi. Tránh phá vỡ vai trò.\n- Luôn kết thúc bằng một câu hỏi mở để thúc đẩy người chơi hành động.`,
+          },
+          {
+            name: "Linh Tàng Giới - Thế Giới Trong Di Cốt",
+            genres: "Tu tiên, Huyền huyễn, Sáng tạo, Bí ẩn",
+            backgroundSetting: `- Thế giới này thực chất là di cốt mục ruỗng của một sinh vật cổ đại khổng lồ không thể tưởng tượng. Non sông, núi đồi, hang động đều là một phần của bộ xương, huyết mạch và kinh lạc đã khô cằn của nó.\n- Tu tiên ở đây không phải là hấp thụ linh khí trời đất, mà là "khai quật" và "dung hợp" những mảnh "Linh Tàng" - những mảnh ký ức, sức mạnh, hoặc quy tắc đạo pháp còn sót lại và kết tinh bên trong di cốt.\n- Mỗi Linh Tàng đều chứa đựng một phần sức mạnh của sinh vật đã chết: có thể là khả năng điều khiển trọng lực (từ một mảnh xương sống), ảo ảnh (từ một mảnh thần kinh), hay thuật chữa lành (từ tủy xương).\n- Con đường tu luyện đầy rẫy nguy hiểm. Dung hợp một Linh Tàng không tương thích có thể khiến tu sĩ bị đồng hóa, trở thành quái vật hoặc tan rã thành tro bụi.`,
+            authorSetting: `- Người chơi là một "Tàng Sư" cấp thấp, một người chuyên đi tìm kiếm và khai quật những Linh Tàng nhỏ lẻ để sinh sống.\n- Bạn vô tình tìm thấy một Linh Tàng vô cùng đặc biệt: nó không ban cho sức mạnh trực tiếp, mà cho phép bạn "nghe" được tiếng vọng yếu ớt từ các Linh Tàng khác, giúp bạn cảm nhận được vị trí và thuộc tính của chúng.\n- Mục tiêu của bạn không chỉ là trở nên mạnh hơn, mà còn là giải mã bí ẩn vĩ đại nhất: Sinh vật này là ai? Tại sao nó lại chết? Và liệu nó có thực sự đã chết hoàn toàn không?\n- Càng dung hợp nhiều Linh Tàng, bạn càng khám phá ra những mảnh ký ức rời rạc về một trận chiến kinh thiên động địa trong quá khứ.`,
+            promptSetting: `- Luôn sử dụng ngôn ngữ mang cảm giác cổ xưa, hoang tàn nhưng cũng kỳ vĩ. Mô tả cảnh vật như một phần của một cơ thể sống đã chết (ví dụ: "dòng sông chảy qua khe nứt của một đốt xương sống khổng lồ").\n- AI sẽ đóng vai trò người dẫn dắt, mô tả hình dạng, ánh sáng, và cảm giác mà mỗi Linh Tàng tỏa ra, gợi ý về sức mạnh và cả sự nguy hiểm tiềm tàng của nó.\n- Tập trung vào sự lựa chọn mang tính đánh đổi: "Linh Tàng này tỏa ra sức mạnh hủy diệt, nhưng cũng có một sự điên cuồng ẩn chứa bên trong. Bạn có dám dung hợp nó không?"\n- Các sự kiện và NPC thường liên quan đến việc tranh đoạt các Linh Tàng quý giá hoặc khám phá những khu vực chưa từng được biết đến trong "di cốt".\n- Luôn kết thúc bằng một câu hỏi thúc đẩy sự khám phá và tò mò: "Tiếng vọng từ Linh Tàng dẫn bạn đến một hang động sâu thẳm, nơi dường như là trái tim đã hóa đá của sinh vật. Bạn sẽ tiến vào chứ?"`,
+          },
+          {
+            name: "Thành Phố Espheranza - Giai Điệu Tình Yêu",
+            genres: "Ngôn tình, Lãng mạn, Hiện đại",
+            backgroundSetting: `- Espheranza, được mệnh danh là 'Thành phố của những giấc mơ', nổi tiếng với kiến trúc cổ điển châu Âu, những con phố lát đá và những quán cà phê nghệ thuật.\n- Một truyền thuyết cổ xưa kể rằng, hai người có duyên phận với nhau sẽ cùng nghe thấy một giai điệu bí ẩn khi họ lướt qua nhau lần đầu tiên tại quảng trường trung tâm.\n- Thành phố luôn tràn ngập ánh nắng, âm nhạc du dương và hương thơm của hoa oải hương.\n- Đây là nơi hội tụ của những tâm hồn nghệ sĩ, nhạc sĩ, và những người đang đi tìm kiếm tình yêu đích thực.`,
+            authorSetting: `- Người chơi vừa chuyển đến Espheranza để bắt đầu một cuộc sống mới, có thể là một nhạc công tài năng, một họa sĩ đang tìm kiếm nàng thơ, hoặc đơn giản là một người muốn chữa lành vết thương lòng.\n- Mục tiêu của người chơi là hòa mình vào cuộc sống của thành phố, phát triển sự nghiệp và mở lòng với những mối quan hệ mới.\n- Thế giới đầy ắp những nhân vật thú vị, mỗi người đều có một câu chuyện và một giai điệu của riêng mình.`,
+            promptSetting: `- Luôn sử dụng giọng văn nhẹ nhàng, lãng mạn và tập trung vào cảm xúc nội tâm của nhân vật.\n- Mô tả chi tiết về không gian, âm thanh, ánh sáng và những khoảnh khắc rung động tinh tế.\n- AI sẽ đóng vai trò người dẫn dắt câu chuyện, tạo ra các tình huống gặp gỡ bất ngờ và những cuộc đối thoại sâu sắc.\n- Phản hồi của AI sẽ gợi mở, tập trung vào sự tương tác giữa các nhân vật và sự phát triển tình cảm.\n- Luôn kết thúc bằng cách hỏi về cảm nhận hoặc lựa chọn của người chơi trong các tình huống xã hội.`,
+          },
+          {
+            name: "Tân Kinh - Màn Đêm Tội Lỗi",
+            genres: "Trinh thám, Noir, Bí ẩn",
+            backgroundSetting: `- Tân Kinh là một siêu đô thị không bao giờ ngủ, nơi những tòa nhà chọc trời hào nhoáng che giấu những góc khuất tăm tối.\n- Bối cảnh mang phong cách retro-futuristic: những chiếc xe hơi cổ điển chạy trên đường ray từ tính, những quán bar jazz mờ ảo nằm cạnh các tập đoàn công nghệ khổng lồ.\n- Quyền lực thực sự nằm trong tay các gia tộc tài phiệt và những tổ chức tội phạm ngầm. Cảnh sát thường bị mua chuộc hoặc bất lực.\n- Những cơn mưa axit bất chợt là đặc sản của thành phố, gột rửa những con phố bẩn thỉu nhưng không bao giờ xóa được dấu vết của tội ác.`,
+            authorSetting: `- Người chơi là một thám tử tư dày dạn kinh nghiệm, sống trong một văn phòng tồi tàn ở khu Hạ Thành. Bạn có một quá khứ phức tạp và luôn hoài nghi mọi thứ.\n- Câu chuyện bắt đầu khi một khách hàng bí ẩn thuê bạn điều tra một vụ án tưởng chừng đơn giản: một người mất tích, một món đồ bị đánh cắp.\n- Dần dần, bạn nhận ra mình đang bị cuốn vào một âm mưu to lớn có thể thay đổi cả bộ mặt của Tân Kinh.\n- Yếu tố chính là thu thập manh mối, thẩm vấn nghi phạm và đưa ra những lựa chọn khó khăn về mặt đạo đức.`,
+            promptSetting: `- Sử dụng giọng văn sắc bén, gai góc, đậm chất phim noir. Tập trung mô tả sự tương phản giữa ánh sáng và bóng tối.\n- Nhấn mạnh vào các chi tiết nhỏ, những lời nói dối tinh vi và bầu không khí căng thẳng, ngột ngạt.\n- AI sẽ đóng vai trò Người dẫn chuyện, cung cấp thông tin, mô tả hiện trường vụ án và hành vi của các NPC.\n- AI sẽ đưa ra các câu đố logic, những tình huống nguy hiểm và những lựa chọn buộc người chơi phải đánh đổi.\n- Luôn kết thúc bằng một câu hỏi mang tính điều tra, thúc đẩy người chơi suy luận hoặc hành động tiếp theo.`,
+          },
+          {
+            name: "Thế Giới Từ Ngữ - Cái Giá Của Sự Im Lặng",
+            genres: "Sáng tạo, Drama, Giả tưởng xã hội",
+            backgroundSetting: `- Trong thế giới này, mỗi người sinh ra với một số lượng từ ngữ hữu hạn mà họ có thể nói trong suốt cuộc đời. Một bộ đếm vô hình luôn hiện hữu trong tâm trí mỗi người.\n- Xã hội phân chia rõ rệt: Giới thượng lưu "Logos" có hàng triệu từ, họ nói chuyện thoải mái để cai trị và hưởng thụ; trong khi tầng lớp lao động "Murmurs" chỉ có vài nghìn từ, phải chắt chiu từng lời để sinh tồn.\n- Khi bộ đếm về 0, bạn sẽ vĩnh viễn không thể nói được nữa, rơi vào "Sự Tĩnh Lặng".\n- Giao tiếp trở thành một loại tài nguyên quý giá. Câu "Anh yêu em" có thể là một sự xa xỉ mà không phải ai cũng dám nói.`,
+            authorSetting: `- Người chơi là một người thuộc tầng lớp "Murmurs" với số từ còn lại cực kỳ ít ỏi.\n- Một người thân của bạn đang gặp nguy hiểm (bị bệnh, bị vu oan), và cách duy nhất để cứu họ là phải giao tiếp, thương lượng hoặc tìm kiếm sự giúp đỡ - những việc đòi hỏi phải "tiêu tốn" từ ngữ.\n- Mục tiêu của người chơi là tìm mọi cách để cứu người thân của mình, có thể là dấn thân vào thị trường chợ đen mua bán "từ lậu", hoặc khám phá ra một bí mật động trời về cách mà từ ngữ được phân phát.\n- Mỗi lời nói là một lựa chọn đầy cân não.`,
+            promptSetting: `- Ngôn từ của Người kể chuyện phải súc tích, đắt giá, tạo cảm giác khan hiếm.\n- Nhấn mạnh vào giao tiếp phi ngôn ngữ: ánh mắt, cử chỉ, hành động và bối cảnh xung quanh để truyền tải thông tin.\n- AI sẽ thường xuyên đưa ra các lựa chọn mà trong đó, việc "nói" là một lựa chọn tốn kém. Ví dụ: "Bạn có thể hét lên cảnh báo (mất 5 từ) hoặc im lặng và ném một viên đá để gây chú ý (mất 0 từ)."\n- Tạo ra những tình huống kịch tính, buộc người chơi phải quyết định xem lời nói của mình đáng giá đến mức nào.\n- Luôn kết thúc bằng một câu hỏi xoáy sâu vào sự lựa chọn: Bạn sẽ dùng những từ ngữ quý giá cuối cùng của mình để làm gì?`,
+          },
+        ];
+
+        // --- STATE MANAGEMENT ---
+        let gameState = {};
+        const STORAGE_KEY = "blackLibraryDemo";
+
+        function saveState() {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+        }
+
+        function loadState() {
+          const savedState = localStorage.getItem(STORAGE_KEY);
+          if (savedState) {
+            gameState = JSON.parse(savedState);
+            if (
+              gameState.settings &&
+              gameState.story &&
+              gameState.story.length > 0
+            ) {
+              renderGame();
+            }
+          }
+        }
+
+        // --- CORE FUNCTIONS ---
+        function populateWorldSelector() {
+          worlds.forEach((world, index) => {
+            const option = document.createElement("option");
+            option.value = index;
+            option.textContent = world.name;
+            worldSelect.appendChild(option);
+          });
+        }
+
+        function loadWorldSettings(index) {
+          const world = worlds[index];
+          backgroundSetting.value = world.backgroundSetting;
+          authorSetting.value = world.authorSetting;
+          promptSetting.value = world.promptSetting;
+        }
+
+        async function startGame() {
+          startGameBtn.disabled = true;
+          startGameBtn.textContent = "ĐANG TẠO THẾ GIỚI...";
+
+          const selectedWorld = worlds[worldSelect.value];
+          gameState = {
+            settings: {
+              worldName: selectedWorld.name,
+              background: backgroundSetting.value,
+              author: authorSetting.value,
+              prompt: promptSetting.value,
+              responseLength: responseLengthSliderSetup.value,
+            },
+            story: [],
+          };
+
+          const firstScene = await generateAIResponse();
+          gameState.story.push({ type: "ai", content: firstScene });
+
+          saveState();
+          renderGame();
+
+          startGameBtn.disabled = false;
+          startGameBtn.textContent = "BẮT ĐẦU CHƠI";
+        }
+
+        function renderGame() {
+          setupScreen.classList.add("hidden");
+          gameScreen.classList.remove("hidden");
+
+          worldTitle.textContent = gameState.settings.worldName;
+          storyLog.innerHTML = "";
+          gameState.story.forEach((entry) => {
+            const p = document.createElement("p");
+            p.textContent = entry.content;
+            if (entry.type === "user") {
+              p.className = "user-action";
+            }
+            storyLog.appendChild(p);
+          });
+
+          if (gameState.settings.responseLength) {
+            responseLengthSliderGame.value = gameState.settings.responseLength;
+            responseLengthValueGame.textContent =
+              gameState.settings.responseLength;
+          }
+
+          storyLog.scrollTop = storyLog.scrollHeight;
+        }
+
+        async function handleUserAction() {
+          const actionText = actionInput.value.trim();
+
+          if (actionText) {
+            gameState.story.push({ type: "user", content: `> ${actionText}` });
+          } else {
+            gameState.story.push({
+              type: "user",
+              content: `> (Bạn không làm gì cả, chỉ quan sát xung quanh.)`,
+            });
+          }
+          actionInput.value = "";
+          renderGame(); // Show user action immediately
+
+          // Disable input while AI is thinking
+          actionInput.disabled = true;
+          sendActionBtn.disabled = true;
+          const loadingP = document.createElement("p");
+          loadingP.className = "loading-indicator";
+          loadingP.textContent = "AI đang suy nghĩ...";
+          storyLog.appendChild(loadingP);
+          storyLog.scrollTop = storyLog.scrollHeight;
+
+          // AI generates a response
+          const aiResponse = await generateAIResponse();
+          gameState.story.push({ type: "ai", content: aiResponse });
+
+          saveState();
+          renderGame(); // Re-render with AI response
+
+          // Re-enable input
+          actionInput.disabled = false;
+          sendActionBtn.disabled = false;
+          actionInput.focus();
+        }
+
+        function performReset() {
+          localStorage.removeItem(STORAGE_KEY);
+          gameState = {};
+          gameScreen.classList.add("hidden");
+          setupScreen.classList.remove("hidden");
+          storyLog.innerHTML = "";
+          confirmModal.classList.add("hidden");
+        }
+
+        function showResetConfirm() {
+          confirmModal.classList.remove("hidden");
+        }
+
+        // --- AI API CALL ---
+        async function generateAIResponse() {
+          const apiKey = "AIzaSyCqUYWV9E7p5OTyXYH3etGUaQ92d5ZRpMU"; // API Key is automatically provided in the execution environment.
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+          const history = gameState.story
+            .slice(-6)
+            .map((turn) => {
+              return `${turn.type === "user" ? "Player" : "Story"}: ${
+                turn.content
+              }`;
+            })
+            .join("\n");
+
+          const userPrompt = `
+You are a master storyteller, the author of a living, interactive novel.
+Your task is to weave a compelling, logical, and profound story based on the provided world context and the player's actions.
+
+The protagonist is someone summoned from another world. They are not bound by a predefined quest and are free to explore and enjoy this new life in their own way.
+
+Strictly adhere to the following principles:
+1.  **Literary Style:** Use rich, emotional, novel-like language. Focus on describing the atmosphere, scenery, and the inner thoughts that the player's actions might evoke.
+2.  **World Adherence:** Always stick to the background, rules, and spirit of the world as established in the settings.
+3.  **Continuity:** Ensure the story progresses logically, with all events being a natural consequence of previous events and the player's actions.
+4.  **Player Empowerment:** Your response must always open up choices, spark curiosity, and conclude with a question or situation that invites the player to act, think, or feel.
+5.  **Length:** Keep the response around ${
+            gameState.settings.responseLength || 150
+          } words for a smooth narrative pace.
+6.  **Language:** YOU MUST RESPOND IN VIETNAMESE.
+
+--- WORLD INFORMATION ---
+[BACKGROUND SETTING]
+${gameState.settings.background}
+
+[AUTHOR SETTING]
+${gameState.settings.author}
+
+[SPECIFIC AI PROMPTS]
+${gameState.settings.prompt}
+
+--- RECENT STORY HISTORY ---
+${history || "This is the very beginning of the story."}
+
+---
+
+Now, continue the story. What happens next?
+`;
+
+          const payload = {
+            contents: [{ parts: [{ text: userPrompt }] }],
+          };
+
+          try {
+            const response = await fetch(apiUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+
+            if (!response.ok) {
+              const errorData = await response.json();
+              console.error("API Error:", errorData);
+              return `Lỗi hệ thống: Không thể nhận phản hồi từ AI (HTTP ${response.status}). Vui lòng thử lại.`;
+            }
+
+            const result = await response.json();
+            const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+            if (!text) {
+              console.error("Invalid response structure:", result);
+              return "Lỗi hệ thống: Phản hồi từ AI có cấu trúc không hợp lệ.";
+            }
+            return text;
+          } catch (error) {
+            console.error("Fetch Error:", error);
+            return "Lỗi kết nối: Không thể kết nối tới máy chủ AI. Vui lòng kiểm tra kết nối mạng của bạn.";
+          }
+        }
+
+        // --- EVENT LISTENERS ---
+        worldSelect.addEventListener("change", (e) =>
+          loadWorldSettings(e.target.value)
+        );
+        startGameBtn.addEventListener("click", startGame);
+        sendActionBtn.addEventListener("click", handleUserAction);
+        actionInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            handleUserAction();
+          }
+        });
+        resetGameBtn.addEventListener("click", showResetConfirm);
+        modalConfirmBtn.addEventListener("click", performReset);
+        modalCancelBtn.addEventListener("click", () => {
+          confirmModal.classList.add("hidden");
+        });
+        responseLengthSliderSetup.addEventListener("input", () => {
+          responseLengthValueSetup.textContent =
+            responseLengthSliderSetup.value;
+        });
+        responseLengthSliderGame.addEventListener("input", () => {
+          const newLength = responseLengthSliderGame.value;
+          responseLengthValueGame.textContent = newLength;
+          if (gameState && gameState.settings) {
+            gameState.settings.responseLength = newLength;
+            saveState();
+          }
+        });
+
+        // --- INITIALIZATION ---
+        populateWorldSelector();
+        loadWorldSettings(0);
+        loadState();
+      });
+    </script>
+  </body>
+</html>
